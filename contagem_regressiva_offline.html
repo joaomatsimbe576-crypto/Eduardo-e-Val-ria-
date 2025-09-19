@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contagem Regressiva — 29 de Novembro de 2025</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#111827;
+      --accent:#1f2937;
+      --muted:#6b7280;
+      --card:#f9fafb;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:var(--text);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+    .wrap{
+      width:100%;
+      max-width:820px;
+      text-align:center;
+      background:var(--card);
+      border-radius:16px;
+      padding:32px;
+      box-shadow:0 8px 30px rgba(15,23,42,0.06);
+    }
+    h1{font-size:20px;margin-bottom:6px}
+    p.lead{color:var(--muted);margin-top:0;margin-bottom:20px}
+    .countdown{
+      display:flex;
+      gap:14px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    .segment{
+      min-width:110px;
+      padding:18px 14px;
+      background:linear-gradient(180deg, #fff, #f3f4f6);
+      border-radius:12px;
+      box-shadow:0 6px 20px rgba(15,23,42,0.04);
+    }
+    .value{
+      font-size:36px;
+      font-weight:700;
+      line-height:1;
+      letter-spacing: -0.02em;
+    }
+    .label{font-size:12px;color:var(--muted);margin-top:6px;text-transform:uppercase;}
+    .meta{margin-top:18px;font-size:13px;color:var(--muted)}
+    .small{font-size:12px}
+    @media (max-width:520px){
+      .segment{min-width:80px;padding:14px}
+      .value{font-size:26px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main">
+    <h1>Contagem regressiva — 29 de Novembro de 2025</h1>
+    <p class="lead">Falta pouco! Esta versão funciona totalmente <strong>offline</strong> usando apenas o relógio do seu dispositivo.</p>
+
+    <div class="countdown" aria-live="polite" aria-atomic="true">
+      <div class="segment">
+        <div id="days" class="value">--</div>
+        <div class="label">Dias</div>
+      </div>
+      <div class="segment">
+        <div id="hours" class="value">--</div>
+        <div class="label">Horas</div>
+      </div>
+      <div class="segment">
+        <div id="minutes" class="value">--</div>
+        <div class="label">Minutos</div>
+      </div>
+      <div class="segment">
+        <div id="seconds" class="value">--</div>
+        <div class="label">Segundos</div>
+      </div>
+    </div>
+
+    <div class="meta">
+      <div class="small">Alvo: <strong>00:00 — 29/11/2025 (meia-noite, hora local)</strong></div>
+    </div>
+  </div>
+
+  <script>
+    const TARGET_DATE = '2025-11-29'; // YYYY-MM-DD
+
+    const elDays = document.getElementById('days');
+    const elHours = document.getElementById('hours');
+    const elMinutes = document.getElementById('minutes');
+    const elSeconds = document.getElementById('seconds');
+
+    function pad(n){return String(n).padStart(2,'0');}
+
+    function computeRemaining(){
+      const target = new Date(`${TARGET_DATE}T00:00:00`).getTime();
+      const now = Date.now();
+      return target - now;
+    }
+
+    function updateDisplay(){
+      const diff = computeRemaining();
+      if(diff <= 0){
+        elDays.textContent = '00';
+        elHours.textContent = '00';
+        elMinutes.textContent = '00';
+        elSeconds.textContent = '00';
+        return;
+      }
+      const sec = Math.floor(diff / 1000);
+      const days = Math.floor(sec / (3600*24));
+      const hours = Math.floor((sec % (3600*24)) / 3600);
+      const minutes = Math.floor((sec % 3600) / 60);
+      const seconds = sec % 60;
+
+      elDays.textContent = pad(days);
+      elHours.textContent = pad(hours);
+      elMinutes.textContent = pad(minutes);
+      elSeconds.textContent = pad(seconds);
+    }
+
+    setInterval(updateDisplay, 250);
+    updateDisplay();
+  </script>
+</body>
+</html>
